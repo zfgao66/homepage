@@ -1,7 +1,8 @@
 ---
 layout: post
 title:  "Bipolarized Weyl semimetals and quantum crystal valley Hall effect in two-dimensional altermagnetic materials"
-date:   2026-06-24 18:04:44 +00:00
+date: 2026-07-21 00:00:00 +00:00
+published_online: 2026-07-21
 image: images/2026/bipolarized.png
 categories: 2026_research
 author: Ze-Feng Gao

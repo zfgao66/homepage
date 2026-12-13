@@ -1,12 +1,15 @@
 ---
 layout: post
 title: "Continuous-Time Quantum Walks based Graph Neural Network"
-date: 2026-08-21 04:53:16 +00:00
+date: 2026-11-06 00:00:00 +00:00
+published_online: 2026-11-06
 image: images/2026/CTQW-GNN.png
 categories: 2026_research
 author: Ze-Feng Gao
 authors: "Yuliang Zhan, <strong>Zefeng Gao</strong>, Jian Li<sup>#</sup>, Yang Liu, Hao Sun<sup>#</sup>"
-venue: "CIKM 2026 (Accepted)"
+venue: "CIKM 2026"
+citation: "Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM 2026), 6069–6080"
+news: "连续时间量子行走图神经网络 CTQW-GNN 论文收录于 CIKM 2026 会议论文集"
 paper: /pdfs/2026/CTQW-GNN.pdf
 arxiv: https://arxiv.org/abs/2608.20738
 link: https://doi.org/10.1145/3799682.3840936

@@ -54,26 +54,42 @@ description: 高泽峰，中国人民大学物理学院副教授，研究AI驱�
   </div>
 </section>
 
-<section class="section-band">
+<section class="section-band" id="recent-updates">
   <div class="page-shell">
     <div class="section-heading">
       <h2>近期动态</h2>
       <a class="section-more" href="{{ '/publications/' | relative_url }}">查看完整发表列表</a>
     </div>
     <div class="updates-layout">
-      <ol class="updates-list">
-        <li><time class="update-date" datetime="2026-10">2026.10</time><a class="update-title" href="{{ '/publication/2026/Crystoria/' | relative_url }}">Crystoria 预印本发布：连接热力学与动力学稳定性的265万级晶体数据集</a></li>
-        <li><time class="update-date" datetime="2026-09">2026.09</time><a class="update-title" href="https://doi.org/10.1088/3050-287X/ae9ee4">PhononBench 正式发表于 AI for Science，评测扩展至7个模型、133,838个晶体结构</a></li>
-        <li><time class="update-date" datetime="2026-08">2026.08</time><a class="update-title" href="{{ '/publication/2026/CTQW-GNN/' | relative_url }}">量子行走图神经网络 CTQW-GNN 论文发布，已获 CIKM 2026 接收</a></li>
-        <li><time class="update-date" datetime="2026-08">2026.08</time><a class="update-title" href="{{ '/publications/#year-2026' | relative_url }}">静态轨道哈密顿量筛选声子介导超导体工作发布</a></li>
-        <li><time class="update-date" datetime="2026-07">2026.07</time><a class="update-title" href="https://m.sme-gov.cn/beijing/news/175906.html">入选“高创计划·青年人才托举工程”</a></li>
-        <li><time class="update-date" datetime="2026-07">2026.07</time><span class="update-title">任中国人民大学物理学院副教授</span></li>
-        <li><time class="update-date" datetime="2026-07">2026.07</time><a class="update-title" href="{{ '/publications/#year-2026' | relative_url }}">PhononBench-MP40 数据集与论文发布</a></li>
-        <li><time class="update-date" datetime="2026-07">2026.07</time><a class="update-title" href="http://phononbench.cn/phononscore/">PhononScore 晶体动力学稳定性评分平台上线</a></li>
-      </ol>
+      <div>
+        <ol class="updates-list">
+          {% for post in site.posts %}
+          {% if post.news %}
+          <li>
+            <time class="update-date" datetime="{{ post.date | date: '%Y-%m' }}">{{ post.date | date: '%Y.%m' }}</time>
+            <a class="update-title" href="{{ post.url | relative_url }}">{{ post.news | escape }}</a>
+          </li>
+          {% endif %}
+          {% endfor %}
+        </ol>
+        <details class="updates-archive">
+          <summary>更早动态</summary>
+          <ol class="updates-list">
+            <li><time class="update-date" datetime="2026-09">2026.09</time><a class="update-title" href="{{ '/publication/2026/PhononBench/' | relative_url }}">PhononBench 正式发表于 AI for Science，评测扩展至 7 个模型、133,838 个晶体结构</a></li>
+            <li><time class="update-date" datetime="2026-08">2026.08</time><a class="update-title" href="{{ '/publication/2026/PhononScreening/' | relative_url }}">利用静态轨道哈密顿量筛选声子介导超导体的预印本发布</a></li>
+            <li><time class="update-date" datetime="2026-07">2026.07</time><a class="update-title" href="https://m.sme-gov.cn/beijing/news/175906.html">入选“高创计划·青年人才托举工程”</a></li>
+            <li><time class="update-date" datetime="2026-07">2026.07</time><span class="update-title">任中国人民大学物理学院副教授</span></li>
+            <li><time class="update-date" datetime="2026-07">2026.07</time><a class="update-title" href="{{ '/publication/2026/PhononBenchMP40/' | relative_url }}">PhononBench-MP40 数据集与论文发布</a></li>
+            <li><time class="update-date" datetime="2026-07">2026.07</time><a class="update-title" href="http://phononbench.cn/phononscore/">PhononScore 晶体动力学稳定性评分平台上线</a></li>
+            <li><time class="update-date" datetime="2026-03">2026.03</time><a class="update-title" href="{{ '/publication/2026/Ultrafast/' | relative_url }}">同步翻转铁电极化与交错磁序的超快光学方案预印本发布</a></li>
+          </ol>
+        </details>
+      </div>
       <aside class="highlight-note">
-        <h3>2026研究进展</h3>
-        <p>从PhononBench、PhononBench-MP40到PhononScore，持续构建晶体动力学稳定性评估体系。新发布的Crystoria进一步连接热力学与动力学信息，提供2,649,640个晶体结构的开放数据，支撑材料生成、筛选与闭环发现。</p>
+        <h3>2026 年研究进展</h3>
+        <p>我们开发了 InvDesTool，让研究者能用多种生成模型设计晶体结构，并通过 Crystoria 开放了约 265 万个晶体结构的稳定性数据。</p>
+        <p>结合 DANA-κ 和第一性原理计算，我们在 Crystoria 和 Materials Project 中找到了 58 种低热导率候选材料，其中 29 种的预测晶格热导率低于 0.5 W m⁻¹ K⁻¹。</p>
+        <p>在钙钛矿太阳能电池研究中，LEAP 利用每轮实验结果指导下一轮添加剂筛选。两种入选添加剂将器件平均光电转换效率从 19.25% 分别提高到 20.13% 和 20.87%。</p>
       </aside>
     </div>
   </div>

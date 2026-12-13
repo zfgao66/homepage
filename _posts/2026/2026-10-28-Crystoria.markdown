@@ -7,6 +7,7 @@ categories: 2026_research
 author: Ze-Feng Gao
 authors: "Ke-Xin Pang, <strong>Ze-Feng Gao<sup>#</sup></strong>, Yan Gao<sup>#</sup>, Zhong-Yi Lu<sup>#</sup>"
 venue: "Arxiv"
+news: "Crystoria 预印本发布，开放约 265 万个晶体结构的热力学与动力学稳定性数据"
 paper: /pdfs/2026/Crystoria.pdf
 arxiv: https://arxiv.org/abs/2610.38195
 code: https://github.com/KeXin-Pang/Crystoria

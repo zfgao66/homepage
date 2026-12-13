@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Inverse design of quantum materials</title>
+  <desc id="desc">A schematic progression from target energy bands through a Hamiltonian to a candidate crystal structure. The curves and matrix illustrate concepts without measured or calculated values.</desc>
+  <defs>
+    <radialGradient id="teal" cx="30%" cy="22%" r="82%">
+      <stop stop-color="#c2fff2"/><stop offset=".25" stop-color="#36c2ae"/>
+      <stop offset=".63" stop-color="#088986"/><stop offset="1" stop-color="#06495c"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="30%" cy="22%" r="82%">
+      <stop stop-color="#fff0d5"/><stop offset=".26" stop-color="#ff9063"/>
+      <stop offset=".65" stop-color="#e54d31"/><stop offset="1" stop-color="#932f2b"/>
+    </radialGradient>
+    <radialGradient id="gold" cx="30%" cy="22%" r="82%">
+      <stop stop-color="#fff8c3"/><stop offset=".28" stop-color="#ffdf67"/>
+      <stop offset=".67" stop-color="#efa820"/><stop offset="1" stop-color="#ad540b"/>
+    </radialGradient>
+    <circle id="corner" r="26" fill="url(#teal)" stroke="#075361" stroke-width="1.7"/>
+    <circle id="face" r="22" fill="url(#coral)" stroke="#b03e29" stroke-width="1.6"/>
+    <path id="arrow" d="M0 -7H39V-23L74 0 39 23V7H0Z" fill="#178b88"/>
+    <rect id="element" width="34" height="34" rx="5"/>
+  </defs>
+  <rect width="1200" height="720" fill="#fff"/>
+  <!-- Schematic dispersion, including a gap about the dashed reference line. -->
+  <g fill="none" stroke-linejoin="round">
+    <path d="M64 149H336M64 233H336M64 400H336M64 484H336M134 125V511M200 125V511M266 125V511M332 125V511" stroke="#dee8ef" stroke-width="3"/>
+    <path d="M64 317H339" stroke="#8294a6" stroke-width="5" stroke-dasharray="11 10"/>
+    <g stroke-linecap="round">
+      <path d="M64 164C99 154 116 219 150 221S183 147 223 151 278 262 332 186" stroke="#f2ad33" stroke-width="10"/>
+      <path d="M64 221C94 202 116 167 144 198S179 284 212 284 248 183 284 176Q309 171 332 211" stroke="#e65534" stroke-width="12"/>
+      <path d="M64 419C87 377 113 444 149 405S186 349 212 349 263 438 293 437Q312 437 332 393" stroke="#146b9a" stroke-width="12"/>
+      <path d="M64 468C95 486 115 433 142 435S191 478 220 462 253 394 285 392Q310 392 332 449" stroke="#159f92" stroke-width="10"/>
+    </g>
+    <path d="M64 119V511H346" stroke="#153952" stroke-width="6"/>
+  </g>
+  <path fill="#153952" d="M64 99 53 126H75ZM367 511 340 500V522Z"/>
+  <g fill="#153952" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic">
+    <text x="20" y="129">E</text>
+    <text x="344" y="554">k</text>
+  </g>
+  <use xlink:href="#arrow" x="356" y="317"/>
+  <!-- Symmetric matrix pattern for a schematic real-valued Hamiltonian. -->
+  <text x="583" y="145" fill="#153952" font-family="Georgia, 'Times New Roman', serif" font-size="64" text-anchor="middle"><tspan font-style="italic">H</tspan>(<tspan font-style="italic" font-weight="bold">k</tspan>)</text>
+  <path d="M475 181H446V455H475M691 181H720V455H691" stroke="#153952" stroke-width="9" fill="none" stroke-linejoin="round"/>
+  <g transform="translate(466 201)">
+    <g transform="translate(0 0)">
+      <use xlink:href="#element" x="0" fill="#e65834"/>
+      <use xlink:href="#element" x="40" fill="#214e73"/>
+      <use xlink:href="#element" x="80" fill="#107e80"/>
+      <use xlink:href="#element" x="120" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="160" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="200" fill="#8bccc5"/>
+    </g>
+    <g transform="translate(0 40)">
+      <use xlink:href="#element" x="0" fill="#214e73"/>
+      <use xlink:href="#element" x="40" fill="#f0b136"/>
+      <use xlink:href="#element" x="80" fill="#e65834"/>
+      <use xlink:href="#element" x="120" fill="#107e80"/>
+      <use xlink:href="#element" x="160" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="200" fill="#dbe9ef"/>
+    </g>
+    <g transform="translate(0 80)">
+      <use xlink:href="#element" x="0" fill="#107e80"/>
+      <use xlink:href="#element" x="40" fill="#e65834"/>
+      <use xlink:href="#element" x="80" fill="#214e73"/>
+      <use xlink:href="#element" x="120" fill="#e65834"/>
+      <use xlink:href="#element" x="160" fill="#8bccc5"/>
+      <use xlink:href="#element" x="200" fill="#dbe9ef"/>
+    </g>
+    <g transform="translate(0 120)">
+      <use xlink:href="#element" x="0" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="40" fill="#107e80"/>
+      <use xlink:href="#element" x="80" fill="#e65834"/>
+      <use xlink:href="#element" x="120" fill="#214e73"/>
+      <use xlink:href="#element" x="160" fill="#f0b136"/>
+      <use xlink:href="#element" x="200" fill="#8bccc5"/>
+    </g>
+    <g transform="translate(0 160)">
+      <use xlink:href="#element" x="0" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="40" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="80" fill="#8bccc5"/>
+      <use xlink:href="#element" x="120" fill="#f0b136"/>
+      <use xlink:href="#element" x="160" fill="#e65834"/>
+      <use xlink:href="#element" x="200" fill="#107e80"/>
+    </g>
+    <g transform="translate(0 200)">
+      <use xlink:href="#element" x="0" fill="#8bccc5"/>
+      <use xlink:href="#element" x="40" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="80" fill="#dbe9ef"/>
+      <use xlink:href="#element" x="120" fill="#8bccc5"/>
+      <use xlink:href="#element" x="160" fill="#107e80"/>
+      <use xlink:href="#element" x="200" fill="#214e73"/>
+    </g>
+  </g>
+  <use xlink:href="#arrow" x="744" y="317"/>
+  <!-- One candidate unit cell and a central coordination octahedron. -->
+  <g transform="translate(994 316)" stroke-linejoin="round">
+    <g fill="none" stroke="#88a5af" stroke-width="5">
+      <path d="M-28 -193L156 -127V139L-28 73 -156 127V-139Z"/>
+      <path d="M-28 -193V73" stroke-dasharray="11 8"/>
+    </g>
+    <g stroke="#6495ac" stroke-width="3">
+      <path d="M0 -133L-92 -33 64 -27 92 33Z" fill="#d1e6f2"/>
+      <path d="M0 133L-92 -33 64 -27 92 33Z" fill="#bbd9e9"/>
+      <path d="M0 -133L92 33 -64 27 -92 -33Z" fill="#eaf6fc" fill-opacity=".8"/>
+      <path d="M0 133L-92 -33 -64 27 92 33Z" fill="#91cbd6" fill-opacity=".55"/>
+      <path d="M-64 27L0 -133M-64 27L0 133" fill="none"/>
+    </g>
+    <use xlink:href="#corner" x="-28" y="-193"/>
+    <use xlink:href="#corner" x="-28" y="73"/>
+    <path d="M0 -133V133M-92 -33L92 33M64 -27L-64 27" stroke="#34526b" stroke-width="10" fill="none"/>
+    <path d="M0 -133V133M-92 -33L92 33M64 -27L-64 27" stroke="#7294a2" stroke-width="4" fill="none"/>
+    <use xlink:href="#face" x="64" y="-27"/>
+    <circle r="32" fill="url(#gold)" stroke="#b1680d" stroke-width="2"/>
+    <use xlink:href="#face" x="0" y="-133"/>
+    <use xlink:href="#face" x="0" y="133"/>
+    <use xlink:href="#face" x="-92" y="-33"/>
+    <use xlink:href="#face" x="92" y="33"/>
+    <use xlink:href="#face" x="-64" y="27"/>
+    <g stroke="#245778" stroke-width="6" fill="none">
+      <path d="M-156 -139L28 -73 156 -127V139L28 193 -156 127Z"/>
+      <path d="M28 -73V193" stroke-width="4" stroke-opacity=".62"/>
+    </g>
+    <use xlink:href="#corner" x="-156" y="-139"/>
+    <use xlink:href="#corner" x="156" y="-127"/>
+    <use xlink:href="#corner" x="28" y="-73"/>
+    <use xlink:href="#corner" x="-156" y="127"/>
+    <use xlink:href="#corner" x="156" y="139"/>
+    <use xlink:href="#corner" x="28" y="193"/>
+  </g>
+  <g fill="#153952" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="bold" text-anchor="middle">
+    <text x="190" y="617">Target bands</text>
+    <text x="583" y="617">Hamiltonian</text>
+    <text x="994" y="617">Crystal</text>
+  </g>
+</svg>

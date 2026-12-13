@@ -1,7 +1,8 @@
 ---
 layout: post
 title:  "Superconductivity in atom-intercalated quaternary hydrides under ambient pressure"
-date:   2026-02-12 18:04:44 +00:00
+date: 2026-03-12 00:00:00 +00:00
+published_online: 2026-03-12
 image: images/2025/H4.png
 categories: 2026_research
 author: Ze-Feng Gao

@@ -533,6 +533,17 @@ strong {
   font-weight: 600;
 }
 
+.updates-archive summary {
+  padding: 14px 6px;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.updates-archive .updates-list {
+  border-top: 1px solid var(--line);
+}
+
 .highlight-note {
   align-self: start;
   padding: 26px;

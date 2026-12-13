@@ -1,15 +1,18 @@
 ---
 layout: post
-title:  "LEAP: A closed-loop framework for perovskite precursor additive discovery"
-date:   2026-05-18 18:04:44 +00:00
+title: "A closed-loop framework for perovskite precursor additive discovery"
+date: 2026-11-04 00:00:00 +00:00
+published_online: 2026-11-04
 image: images/2026/LEAP.png
 categories: 2026_research
 author: Ze-Feng Gao
-authors: "Xin-De Wang, Zhi-Rui Chen, <strong>Ze-Feng Gao<sup>#</sup></strong>, Peng-Jie Guo, Cheng Mu<sup>#</sup>, Zhong-Yi Lu<sup>#</sup>"
-venue: "Arxiv"
-paper: /pdfs/2026/LEAP.pdf
+authors: "Xin-De Wang*, Zhi-Rui Chen*, <strong>Ze-Feng Gao*<sup>#</sup></strong>, Peng-Jie Guo, Cheng Mu<sup>#</sup>, Zhong-Yi Lu<sup>#</sup>"
+venue: "Communications Materials"
+paper: https://www.nature.com/articles/s43246-026-01407-3.pdf
+link: https://www.nature.com/articles/s43246-026-01407-3
+news: "钙钛矿前驱体添加剂闭环筛选框架 LEAP 发表于 Communications Materials"
 arxiv: https://arxiv.org/abs/2605.20242
 data: https://github.com/WD928/LEAP
 model: https://huggingface.co/JH976/Perovskite-RL
 ---
-In this work, we develop LEAP (LLM-driven Exploration via Active Learning for Perovskites), an expert-in-the-loop closed-loop framework that couples a domain-specialized large language model with active learning for iterative additive prioritization, achieving improved device performance in proof-of-concept perovskite solar cell experiments.
+LEAP combines a domain-specific language model with active learning to select precursor additives for perovskite solar cells. The model converts knowledge from the literature into molecular descriptors, and experimental results guide each new round of selection. In a proof-of-concept study, two additives raised average power conversion efficiency from 19.25% in the control group to 20.13% and 20.87%.

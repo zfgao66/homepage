@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Synthesis of inorganic crystals</title>
+  <desc id="desc">Two precursor powders enter a thermal cycle of heating, holding and cooling. The resulting crystal is represented by a schematic two-species lattice. No quantitative data are shown.</desc>
+  <defs>
+    <linearGradient id="ceramic">
+      <stop stop-color="#7796ac"/><stop offset=".18" stop-color="#ccdae4"/>
+      <stop offset=".37" stop-color="#f3f8fb"/><stop offset=".7" stop-color="#d3e2eb"/><stop offset="1" stop-color="#6d90a8"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".95" y2=".35">
+      <stop stop-color="#53dac6"/><stop offset=".38" stop-color="#24b39e"/><stop offset=".75" stop-color="#007f7d"/><stop offset="1" stop-color="#005d67"/>
+    </linearGradient>
+    <linearGradient id="amber" x2=".95" y2=".35">
+      <stop stop-color="#ffe58b"/><stop offset=".4" stop-color="#ffbd35"/><stop offset=".75" stop-color="#e88a0a"/><stop offset="1" stop-color="#c36407"/>
+    </linearGradient>
+    <linearGradient id="heat" x2="0" y2="1">
+      <stop stop-color="#ff7147" stop-opacity=".58"/><stop offset="1" stop-color="#ffce72" stop-opacity=".07"/>
+    </linearGradient>
+    <radialGradient id="atomA" cx=".33" cy=".24" r=".77">
+      <stop stop-color="#d5fff7"/><stop offset=".23" stop-color="#5ce0ce"/><stop offset=".55" stop-color="#08a095"/><stop offset=".9" stop-color="#005464"/><stop offset="1" stop-color="#087681"/>
+    </radialGradient>
+    <radialGradient id="atomB" cx=".33" cy=".24" r=".77">
+      <stop stop-color="#fffbc7"/><stop offset=".25" stop-color="#ffe16a"/><stop offset=".56" stop-color="#ffb120"/><stop offset=".9" stop-color="#cf6206"/><stop offset="1" stop-color="#ed9323"/>
+    </radialGradient>
+    <g id="teal"><circle r="26" fill="url(#atomA)" stroke="#075c69" stroke-width="1.5"/></g>
+    <g id="gold"><circle r="20" fill="url(#atomB)" stroke="#cd6c11" stroke-width="1.5"/></g>
+    <g id="dish">
+      <path d="M-108 0Q-104 38-66 61Q0 80 66 61Q104 38 108 0Z" fill="url(#ceramic)" stroke="#426583" stroke-width="5"/>
+      <ellipse rx="108" ry="29" fill="#97b4c7" stroke="#426583" stroke-width="5"/>
+      <ellipse rx="102" ry="25" fill="#426583" stroke="#f8fbfd" stroke-width="6"/>
+    </g>
+    <g id="powder">
+      <path d="M-94 4Q-90-4-73-12L-41-36Q-34-45-21-50Q-10-64 6-60L20-54 30-46 44-40 60-26 78-14 92 2Q71 19 0 20T-94 4Z"/>
+      <path d="M-91 3L-63-8-58-18-24-26-15-36-6-34 11-58 7-61-12-59-28-48-37-45-64-22Z" fill="#fff" opacity=".16"/>
+      <path d="M10-57L34-38 28-29 50-13 47 2 67 10 89 4 70-18 45-36 30-45Z" fill="#533714" opacity=".12"/>
+      <path d="M-62-3h1M-35-14h2M-5-39h1M15-11h1M37-22h1M50-1h1M-18 3h2M-33-36h2M4-21h2" stroke="#fff" stroke-linecap="round" stroke-width="6" opacity=".5"/>
+      <path d="M-78 3h1M-50-11h2M-27-22h1M-12-10h1M13-30h2M32-14h1M63-4h1M27 6h1M5 9h1" stroke="#412b0b" stroke-linecap="round" stroke-width="5" opacity=".23"/>
+    </g>
+  </defs>
+  <rect width="1200" height="720" fill="white"/>
+  <g transform="translate(156 210)">
+    <use xlink:href="#dish"/><use xlink:href="#powder" fill="url(#jade)"/>
+  </g>
+  <g transform="translate(156 427)">
+    <use xlink:href="#dish"/><use xlink:href="#powder" fill="url(#amber)"/>
+  </g>
+  <path d="M139 320H173M156 303V337" stroke="#163b5b" stroke-width="10" stroke-linecap="round"/>
+  <g fill="none" stroke="#163b5b" stroke-width="10" stroke-linecap="round">
+    <path d="M288 217C331 217 300 320 350 320H375M288 427C331 427 300 320 350 320"/>
+    <path d="M711 320H749"/>
+  </g>
+  <path fill="#163b5b" d="M360 298L398 320 360 342ZM736 298L774 320 736 342Z"/>
+  <g>
+    <path fill="url(#heat)" d="M441 433H462L515 222H600L661 433H680V469H441Z"/>
+    <path fill="none" stroke="#ff8757" stroke-width="4" stroke-dasharray="9 9" d="M516 222V469M600 222V469"/>
+    <path fill="none" stroke="#e75129" stroke-width="15" stroke-linejoin="round" stroke-linecap="round" d="M441 433H462L515 222H600L661 433H680"/>
+    <path fill="none" stroke="#163b5b" stroke-width="8" d="M430 180V469H693"/>
+    <path fill="#163b5b" d="M417 185L430 154 443 185ZM688 456L719 469 688 482Z"/>
+    <g fill="#163b5b" font-family="Georgia, serif" font-size="51" font-style="italic">
+      <text x="381" y="181">T</text><text x="686" y="518">t</text>
+    </g>
+  </g>
+  <g fill="none" transform="translate(36 13) scale(.955)">
+      <use xlink:href="#teal" x="946" y="150"/>
+      <path d="M946 173L946 262" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M946 173L946 262" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="946" y="262"/>
+      <path d="M969 154L1050 170" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M969 154L1050 170" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="1050" y="170"/>
+      <path d="M946 280L946 374" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M946 280L946 374" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="946" y="374"/>
+      <path d="M925 160L876 184" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M925 160L876 184" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="876" y="184"/>
+      <path d="M964 265L1050 282M1050 188L1050 282" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M964 265L1050 282M1050 188L1050 282" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="1050" y="282"/>
+      <path d="M1068 173L1154 190" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M1068 173L1154 190" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="1154" y="190"/>
+      <path d="M930 270L876 296M876 202L876 296" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M930 270L876 296M876 202L876 296" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="876" y="296"/>
+      <path d="M969 378L1050 394M1050 305L1050 394" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M969 378L1050 394M1050 305L1050 394" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="1050" y="394"/>
+      <path d="M1034 178L980 204M894 187L980 204" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M1034 178L980 204M894 187L980 204" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="980" y="204"/>
+      <path d="M1073 286L1154 302M1154 213L1154 302" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M1073 286L1154 302M1154 213L1154 302" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="1154" y="302"/>
+      <path d="M925 384L876 408M876 319L876 408" stroke="#83a1b4" stroke-width="11"/>
+      <path d="M925 384L876 408M876 319L876 408" stroke="#d4e3ea" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="876" y="408"/>
+      <path d="M860 192L806 218" stroke="#436786" stroke-width="11"/>
+      <path d="M860 192L806 218" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="806" y="218"/>
+      <path d="M1029 292L980 316M899 300L980 316M980 227L980 316" stroke="#436786" stroke-width="11"/>
+      <path d="M1029 292L980 316M899 300L980 316M980 227L980 316" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="980" y="316"/>
+      <path d="M1068 397L1154 414M1154 320L1154 414" stroke="#436786" stroke-width="11"/>
+      <path d="M1068 397L1154 414M1154 320L1154 414" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="1154" y="414"/>
+      <path d="M1133 200L1084 224M1003 208L1084 224" stroke="#436786" stroke-width="11"/>
+      <path d="M1133 200L1084 224M1003 208L1084 224" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="1084" y="224"/>
+      <path d="M855 306L806 330M806 241L806 330" stroke="#436786" stroke-width="11"/>
+      <path d="M855 306L806 330M806 241L806 330" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="806" y="330"/>
+      <path d="M1034 402L980 428M894 411L980 428M980 334L980 428" stroke="#436786" stroke-width="11"/>
+      <path d="M1034 402L980 428M894 411L980 428M980 334L980 428" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="980" y="428"/>
+      <path d="M959 214L910 238M829 222L910 238" stroke="#436786" stroke-width="11"/>
+      <path d="M959 214L910 238M829 222L910 238" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="910" y="238"/>
+      <path d="M1138 310L1084 336M998 319L1084 336M1084 242L1084 336" stroke="#436786" stroke-width="11"/>
+      <path d="M1138 310L1084 336M998 319L1084 336M1084 242L1084 336" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="1084" y="336"/>
+      <path d="M860 416L806 442M806 348L806 442" stroke="#436786" stroke-width="11"/>
+      <path d="M860 416L806 442M806 348L806 442" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="806" y="442"/>
+      <path d="M964 324L910 350M824 333L910 350M910 256L910 350" stroke="#436786" stroke-width="11"/>
+      <path d="M964 324L910 350M824 333L910 350M910 256L910 350" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="910" y="350"/>
+      <path d="M1133 424L1084 448M1003 432L1084 448M1084 359L1084 448" stroke="#436786" stroke-width="11"/>
+      <path d="M1133 424L1084 448M1003 432L1084 448M1084 359L1084 448" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="1084" y="448"/>
+      <path d="M1068 232L1014 258M928 241L1014 258" stroke="#436786" stroke-width="11"/>
+      <path d="M1068 232L1014 258M928 241L1014 258" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="1014" y="258"/>
+      <path d="M959 438L910 462M829 446L910 462M910 373L910 462" stroke="#436786" stroke-width="11"/>
+      <path d="M959 438L910 462M829 446L910 462M910 373L910 462" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="910" y="462"/>
+      <path d="M1063 346L1014 370M933 354L1014 370M1014 281L1014 370" stroke="#436786" stroke-width="11"/>
+      <path d="M1063 346L1014 370M933 354L1014 370M1014 281L1014 370" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#gold" x="1014" y="370"/>
+      <path d="M1068 456L1014 482M928 465L1014 482M1014 388L1014 482" stroke="#436786" stroke-width="11"/>
+      <path d="M1068 456L1014 482M928 465L1014 482M1014 388L1014 482" stroke="#a7c4d4" stroke-width="4" transform="translate(-1 -1)"/>
+      <use xlink:href="#teal" x="1014" y="482"/>
+  </g>
+  <g fill="#163b5b" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="48">
+    <text x="158" y="602">Precursors</text>
+    <text x="557" y="602">Heating cycle</text>
+    <text x="972" y="602">Crystal</text>
+  </g>
+</svg>
