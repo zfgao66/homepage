@@ -1,0 +1,15 @@
+---
+layout: post
+title: "CrB4: An Ambient-Pressure Candidate for Unconventional Superconductivity Promoted by Altermagnetic Spin Fluctuations"
+date: 2026-12-14 11:55:38 +00:00
+image: images/2026/CrB4-SC.png
+categories: 2026_research
+author: Ze-Feng Gao
+authors: "Shu-Xiang Qiao*, Peng-Jie Guo*<sup>#</sup>, Yi-Yan Wang, <strong>Ze-Feng Gao</strong>, Miao Gao, Zhong-Yi Lu<sup>#</sup>"
+venue: "arXiv"
+preprint: true
+paper: /pdfs/2026/CrB4-SC.pdf
+arxiv: https://arxiv.org/abs/2612.22064
+news: "新预印本提出 CrB₄ 是研究交错磁性自旋涨落与常压非常规超导的候选材料"
+---
+First-principles calculations and an eight-orbital model identify orthorhombic CrB₄ as a candidate for unconventional superconductivity at ambient pressure. The calculations favor even-parity spin-singlet pairing and point to an extended s-wave state. Single crystals of CrB₄ are already available for experimental tests of the proposed pairing mechanism.

@@ -1,12 +1,13 @@
 ---
 layout: post
 title:  "Enhancing Scalability of Pre-trained Language Models via Efficient Parameter Sharing"
-date:   2023-05-07 18:04:44 +00:00
+date: 2023-12-06 00:00:00 +00:00
 image: images/2023/mpobert.png
 categories: 2023_research
 author: Ze-Feng Gao
 authors: "Peiyu Liu*, <strong>Ze-Feng Gao*</strong>, Yushuo Chen, Wayne Xin Zhao<sup>#</sup>, Ji-Rong Wen"
-venue: "Association for Computational Linguistics: EMNLP 2023"
+venue: "Findings of EMNLP 2023"
+citation: "Findings of the Association for Computational Linguistics: EMNLP 2023, 13771–13785"
 paper: /pdfs/2023/mpobert.pdf
 arxiv: https://arxiv.org/abs/2303.16753
 code: https://github.com/RUCAIBox/MPOBERT-code

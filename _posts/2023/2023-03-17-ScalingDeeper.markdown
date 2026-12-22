@@ -6,7 +6,11 @@ image: images/2023/ScalingDeeper.png
 categories: 2023_research
 author: Ze-Feng Gao
 authors: "Peiyu Liu*, <strong>Ze-Feng Gao*</strong>, Yushuo Chen, Wayne Xin Zhao<sup>#</sup>, Ji-Rong Wen"
-venue: "Arxiv"
+venue: "arXiv"
+preprint: true
+citation: "arXiv:2303.16753 · MPOBERT 早期版本，后收录于 Findings of EMNLP 2023"
+link: https://aclanthology.org/2023.findings-emnlp.920/
+link_label: 正式版本
 paper: /pdfs/2023/ScalingDeeper.pdf
 arxiv: https://arxiv.org/abs/2303.16753
 ---

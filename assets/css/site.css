@@ -971,6 +971,11 @@ strong {
   border-bottom: 1px solid var(--line);
 }
 
+.dataset-card--diagram > img {
+  object-fit: contain;
+  background: var(--paper);
+}
+
 .dataset-card__body {
   display: flex;
   flex: 1;
@@ -1507,6 +1512,7 @@ strong {
   grid-template-columns: 95px minmax(0, 1fr);
   gap: 22px;
   padding: 20px 0;
+  scroll-margin-top: 24px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1530,12 +1536,15 @@ strong {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
 .service-item {
-  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  scroll-margin-top: 24px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 4px solid var(--ruc-red);
@@ -1551,6 +1560,12 @@ strong {
 .service-item p {
   margin: 0;
   color: var(--muted);
+}
+
+.service-item .service-term {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 14px;
 }
 
 .honor-list {
@@ -1972,7 +1987,8 @@ strong {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dataset-grid {
+  .dataset-grid,
+  .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

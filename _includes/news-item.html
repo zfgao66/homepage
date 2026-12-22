@@ -1,0 +1,4 @@
+<li>
+  <time class="update-date" datetime="{{ update.date | date: '%Y-%m' }}">{{ update.date | date: '%Y.%m' }}</time>
+  <a class="update-title" href="{{ update.url | relative_url }}">{{ update.news | escape }}</a>
+</li>

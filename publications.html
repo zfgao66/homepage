@@ -18,7 +18,7 @@ description: 高泽峰的学术论文与研究成果列表。
     {% assign publication_count = site.posts | size %}
     {% assign publication_groups = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
     <div class="stats-row" aria-label="发表概览">
-      <div class="stat-card"><strong>{{ publication_count }}</strong><span>主页收录论文</span></div>
+      <div class="stat-card"><strong>{{ publication_count }}</strong><span>论文条目（含预印本）</span></div>
       <div class="stat-card"><strong>{{ publication_groups | size }}</strong><span>研究成果年份</span></div>
       <div class="stat-card"><strong>4</strong><span>主要研究领域</span></div>
     </div>

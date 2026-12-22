@@ -1,7 +1,8 @@
 ---
 layout: post
-title:  "Extremely strong spin-orbit coupling effect in light element altermagnetic materials"
-date:   2026-01-19 18:04:44 +00:00
+title: "Extremely strong spin–orbit coupling effect in light-element altermagnetic materials"
+date: 2026-04-15 00:00:00 +00:00
+published_online: 2025-10-10
 image: images/2026/NiF3.png
 categories: 2026_research
 author: Ze-Feng Gao

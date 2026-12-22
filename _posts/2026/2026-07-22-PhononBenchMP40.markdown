@@ -1,7 +1,8 @@
 ---
 layout: post
-title:  "PhononBench-MP40: a spectrum-resolved benchmark dataset for phonon stability"
-date:   2026-07-22 18:04:44 +00:00
+title: "PhononBench-MP40: A spectrum-resolved benchmark dataset for phonon stability"
+date: 2026-08-01 00:00:00 +00:00
+published_online: 2026-06-30
 image: images/2026/PhononBenchMP40.png
 categories: 2026_research
 author: Ze-Feng Gao
