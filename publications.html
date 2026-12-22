@@ -3,13 +3,13 @@ layout: default
 title: 学术发表
 section: publications
 permalink: /publications/
-description: 高泽峰的学术论文与研究成果列表。
+description: 高泽峰出版的教材《人工智能与物理学》及学术论文。
 ---
 <section class="page-heading">
   <div class="page-shell page-heading__inner">
     <p class="eyebrow">Publications</p>
     <h1>学术发表</h1>
-    <p>研究成果涵盖AI for Science、自然语言处理、模型压缩、量子材料与计算物理，包括正式发表论文、已录用论文与预印本。</p>
+    <p>收录出版教材、正式发表及已录用的论文和预印本，涵盖 AI for Science、自然语言处理、模型压缩、量子材料与计算物理。</p>
   </div>
 </section>
 
@@ -23,8 +23,10 @@ description: 高泽峰的学术论文与研究成果列表。
       <div class="stat-card"><strong>4</strong><span>主要研究领域</span></div>
     </div>
 
-    <nav class="year-nav" aria-label="按年份浏览">
-      <span>按年份浏览</span>
+    {% include textbook.html %}
+
+    <nav class="year-nav" aria-label="按年份浏览论文">
+      <span>按年份浏览论文</span>
       {% for group in publication_groups %}
       <a href="#year-{{ group.name }}">{{ group.name }}</a>
       {% endfor %}
