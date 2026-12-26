@@ -50,12 +50,14 @@ def nginx_config():
     }
     location = /machines { return 302 /machines/; }
     location = /machines/ {
+        include /etc/nginx/snippets/machines-view-*.conf;
         proxy_pass http://127.0.0.1:8273/machines/;
         proxy_connect_timeout 3s;
         proxy_read_timeout 5s;
         proxy_cache off;
         access_log off;
     }
+    include /etc/nginx/snippets/machines-extra-*.conf;
     location / { return 404; }
 }
 '''

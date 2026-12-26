@@ -559,12 +559,14 @@ class ReservationStore:
             return before, after
         return self._write(action, reservation_id, payload, expected_version, request_id, apply)
 
-    def overview(self):
+    def overview(self, records=None):
+        """Reuse the displayed active list when returning a dashboard snapshot."""
         now = self.clock()
-        with self._connect() as conn:
-            raw_records = self._records(conn)
-        records = [dict(r, status=status, long_term=_long_term(r)) for r in raw_records
-                   if (status := _status(r, now)) in ('active', 'scheduled')]
+        if records is None:
+            with self._connect() as conn:
+                raw_records = self._records(conn)
+            records = [dict(r, status=status, long_term=_long_term(r)) for r in raw_records
+                       if (status := _status(r, now)) in ('active', 'scheduled')]
         active = [r for r in records if r['status'] == 'active']
         return {'total_gpus': sum(HOSTS.values()), 'active_gpu_count': sum(r['gpu_count'] for r in active),
                 'active_reservations_count': len(active), 'valid_reservations_count': len(records),

@@ -182,13 +182,25 @@ class UsageStore:
                     planned += (end - start) * capacity
                     if any(a[1] is None for a in live):
                         continue
-                    # Read just the intervals intersecting this allocation slice, using the end-time index.
+                    # ingest() appends non-overlapping intervals in time order.
+                    # Only the last interval starting at/before the left boundary
+                    # can straddle it. Seek there, then stop at the right boundary
+                    # instead of scanning every later sample for each old booking.
+                    # Within one slice the registered accounts and cards are fixed,
+                    # so identical owner sets need just one occupancy calculation.
                     intervals = db.execute(
-                        'SELECT start,end,owners FROM usage_intervals WHERE machine=? AND end>? AND start<? ORDER BY end',
-                        (host, start, end),
+                        '''SELECT owners, SUM(MIN(end, :hi) - MAX(start, :lo))
+                           FROM usage_intervals
+                           WHERE machine = :host
+                             AND start >= COALESCE((
+                                 SELECT MAX(start) FROM usage_intervals
+                                 WHERE machine = :host AND start <= :lo
+                             ), :lo)
+                             AND start < :hi AND end > :lo
+                           GROUP BY owners''',
+                        {'host': host, 'lo': start, 'hi': end},
                     )
-                    for a, b, encoded in intervals:
-                        duration = min(b, end) - max(a, start)
+                    for encoded, duration in intervals:
                         if duration <= 0:
                             continue
                         covered += duration * capacity

@@ -39,8 +39,11 @@ class LatestSnapshots:
                 self.usage_store.ingest(snapshot)
             except Exception as error:
                 print(json.dumps({'event': 'usage_ingest_error', 'type': type(error).__name__}), flush=True)
+        # Account lists, UID mappings and boot IDs are only for server-side
+        # accounting. Never put them in the dashboard, API or browser cache.
+        telemetry = {key: value for key, value in snapshot.items() if key != 'gpu_usage'}
         with self.lock:
-            self.records[machine_id] = (self.clock(), snapshot)
+            self.records[machine_id] = (self.clock(), telemetry)
 
     def response(self):
         now = self.clock()
@@ -216,7 +219,10 @@ def create_server(store, port, management=None):
 
                 def listing():
                     records = registrations.list_records(history=history, machine_id=machine_id)
-                    return {'registrations': records, 'generated_at': timestamp(registrations.clock())}
+                    result = {'registrations': records, 'generated_at': timestamp(registrations.clock())}
+                    if not history and machine_id is None:
+                        result['overview'] = registrations.overview(records)
+                    return result
 
                 if machine_id is None:
                     self.reply_json(200, report(('registrations', history), listing))

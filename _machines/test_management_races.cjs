@@ -32,23 +32,42 @@ class Element {
   node('machines-initial-session').textContent = JSON.stringify({authenticated: true, csrf_token: 'test-csrf'});
   node('statistics-days').value = '7';
   const monitorRow = new Element('article'); monitorRow.dataset.machineId = machine.id; node('machines-list').append(monitorRow);
-  let stored = [];
+  let stored = [], poll;
+  const overview = {active_gpu_count: 0, long_term_count: 0, expiring_count: 0};
   const context = {
     window: {MachinesMonitor: {start() {}, stop() {}}, addEventListener() {}},
     document: {getElementById: node, createElement: tag => new Element(tag), addEventListener() {}, hidden: false,
       querySelectorAll: selector => selector === '#machines-list > article[data-machine-id]' ? node('machines-list').children.filter(child => child.dataset.machineId) : []},
     Date, Intl, JSON, Set, Map, Math, Number, String, Boolean, Error, AbortController, crypto: webcrypto, confirm: () => { throw new Error('Native confirmation dialogs must not be used'); },
-    navigator: {clipboard: {writeText: async () => {}}}, setTimeout, clearTimeout, setInterval() {},
+    navigator: {clipboard: {writeText: async () => {}}}, setTimeout, clearTimeout,
+    setInterval(fn, interval) { if (interval === 30000) poll = fn; },
     fetch: (url, options) => {
       calls.push({url, options});
       if (options.method !== 'GET') return new Promise(resolve => pending.push({url, options, resolve}));
-      const data = url.includes('/registrations') ? {registrations: stored} : url.includes('/overview') ? {active_gpu_count: 0, long_term_count: 0, expiring_count: 0} : {days: 7, people: [], total_gpu_hours: 0};
+      const data = url.includes('/registrations') ? {registrations: stored.slice(), overview} : url.includes('/overview') ? overview : {days: 7, people: [], total_gpu_hours: 0};
       return Promise.resolve({ok: true, status: 200, json: async () => data});
     }
   };
   vm.runInNewContext(source, context); await flush();
   assert.ok(calls.some(request => request.url.endsWith('/registrations')));
   assert.ok(!calls.some(request => request.url.includes('history=1')));
+  const count = part => calls.filter(request => request.url.includes(part)).length;
+  assert.equal(count('/overview'), 0);
+  assert.equal(count('/statistics'), 1);
+  for (let n = 0; n < 3; n++) { poll(); await flush(); }
+  assert.equal(count('/registrations'), 4);
+  assert.equal(count('/statistics'), 1);
+  poll(); await flush();
+  assert.equal(count('/statistics'), 2);
+  context.document.hidden = true;
+  poll(); await flush();
+  context.document.hidden = false;
+  node('registration-dialog').open = true;
+  poll(); await flush();
+  node('registration-dialog').open = false;
+  assert.equal(count('/registrations'), 5, 'Hidden pages and open forms do not poll');
+  await node('refresh-registrations').listeners.click(); await flush();
+  assert.equal(count('/statistics'), 3, 'Manual refresh always checks the reports');
   node('history-show').checked = true;
   node('history-show').listeners.change();
   await flush();

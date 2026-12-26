@@ -26,7 +26,8 @@ class Element {
 
 function boot({fail = [], httpFail = [], hang = [], bodyHang = [], hold = [], data = payload(), byRoute = {}, cache = new Map(), storageBlocked = false, embedded = null, deployedConfig = false} = {}) {
   const nodes = new Map(), calls = [], timers = new Map(), intervals = [], releases = new Map();
-  let timerId = 0, elapsed = 0;
+  let timerId = 0, elapsed = 0, sleep = 0;
+  class Clock extends Date { static now() { return Date.now() + sleep; } }
   const node = id => { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); };
   node('machines-inventory').textContent = JSON.stringify(inventory);
   if (embedded) node('machines-initial-status').textContent = JSON.stringify(embedded);
@@ -34,7 +35,7 @@ function boot({fail = [], httpFail = [], hang = [], bodyHang = [], hold = [], da
     window: {MACHINES_CONFIG: {statusUrl: primary, statusUrls: [primary, fallback], refreshMs: 120000, staleAfterSeconds: 300}},
     document: {getElementById: node, createElement: () => new Element(), addEventListener() {}, dispatchEvent() {}, hidden: false},
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
-    performance: {now: () => elapsed}, Intl, Date, Map, Set, Number, Math, String, Boolean, AbortController,
+    performance: {now: () => elapsed}, Intl, Date: Clock, Map, Set, Number, Math, String, Boolean, AbortController,
     localStorage: {
       getItem: key => { if (storageBlocked) throw new Error('Storage blocked'); return cache.get(key) || null; },
       setItem: (key, value) => { if (storageBlocked) throw new Error('Storage blocked'); cache.set(key, value); }
@@ -58,6 +59,7 @@ function boot({fail = [], httpFail = [], hang = [], bodyHang = [], hold = [], da
     counts: () => Object.fromEntries(['total', 'free', 'used', 'unknown'].map(key => [key, node(`summary-${key}`).textContent])),
     text: () => { const read = item => [item.textContent, ...item.children.map(read)].join(' '); return read(node('machines-list')); },
     expire: () => { elapsed = 301000; intervals[1].fn(); },
+    suspend: () => { sleep = 301000; intervals[1].fn(); },
     timeOut: () => { for (const fn of [...timers.values()]) fn(); }};
 }
 
@@ -69,6 +71,13 @@ function boot({fail = [], httpFail = [], hang = [], bodyHang = [], hold = [], da
   assert.deepEqual(test.counts(), {total: '8', free: '8', used: '0', unknown: '0'});
   assert.match(test.text(), /伏羲-3090-02\s+10\.20\.6\.38/);
   assert.equal(test.intervals[0].ms, 120000);
+  const monitor = test.node('machines-list').children[0].children[1];
+  const firstStatus = monitor.children[0];
+  assert.ok(firstStatus);
+  test.intervals[1].fn();
+  assert.equal(monitor.children[0], firstStatus, 'Expiry checks leave unexpired monitor rows intact');
+  test.suspend();
+  assert.equal(test.counts().unknown, '8', 'Sleeping a phone must age cached usage even with a frozen monotonic clock');
 
   for (const options of [{fail: [direct]}, {httpFail: [direct]}, {data: {error: 'Invalid response'}}, {hang: [direct]}, {bodyHang: [direct]}]) {
     test = boot({...options, deployedConfig: true});
@@ -104,8 +113,12 @@ function boot({fail = [], httpFail = [], hang = [], bodyHang = [], hold = [], da
   test.releases.get(primary)(); await flush();
   assert.equal(test.counts().free, '8');
 
-  const cached = new Map([[cacheKey, JSON.stringify({savedAt: Date.now() - 60000, payload: payload()})]]);
+  const prior = payload(), savedAt = Date.now() - 60000;
+  prior.machines[0].telemetry.gpu_usage = {accounts: [{username: 'internal_fixture'}]};
+  const cached = new Map([[cacheKey, JSON.stringify({savedAt, payload: prior})]]);
   test = boot({hang: [primary, fallback], cache: cached});
+  assert.equal(JSON.parse(cached.get(cacheKey)).savedAt, savedAt);
+  assert.doesNotMatch(cached.get(cacheKey), /internal_fixture|gpu_usage/);
   assert.equal(test.counts().free, '8', 'Cached data renders synchronously before network callbacks');
   assert.match(test.node('machines-message').textContent, /上次成功获取/);
   test.timeOut(); await flush();

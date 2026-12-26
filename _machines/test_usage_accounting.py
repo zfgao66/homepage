@@ -153,4 +153,21 @@ class UsageTests(unittest.TestCase):
         self.sample(t+36*86400)
         with self.store.connect() as db:self.assertEqual(db.execute('SELECT COUNT(*) FROM usage_intervals').fetchone()[0],0)
 
+    def test_grouped_intervals_clip_gaps_and_account_changes(self):
+        t, host = self.start, '10.20.6.38'
+        intervals = [(0, 30, 1001), (30, 60, 1002), (70, 100, 1001), (100, 180, 1002)]
+        with self.store.connect() as db:
+            db.executemany('INSERT INTO usage_intervals VALUES (?,?,?,?)',
+                           [(host, t+a, t+b, json.dumps({'0': [uid]})) for a,b,uid in intervals])
+        # Two owner sets repeat, but the account changes at t+85 in the middle
+        # of a sample. Ten seconds of missing data must never count as idle.
+        allocations = [(host, 1001, [0], 1, t-60, t+85),
+                       (host, 1002, [0], 1, t+85, t+200)]
+        for lo, hi, covered, used in [(-10, 20, 20, 20), (5, 120, 105, 60),
+                                      (30, 60, 30, 0), (60, 70, 0, 0),
+                                      (85, 179, 94, 79), (180, 190, 0, 0)]:
+            with self.subTest(lo=lo, hi=hi):
+                self.assertEqual(self.store.measure(allocations, t+lo, t+hi),
+                                 self.store.result(hi-lo, covered, used))
+
 if __name__=='__main__':unittest.main()

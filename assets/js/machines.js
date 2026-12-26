@@ -12,8 +12,23 @@
   const cacheKey = "machines.latest.v1", requestTimeout = 8000;
   const staleAfter = config.staleAfterSeconds || 300;
   let inventory = [], snapshots = new Map(), fetchedAt = 0, haveResponse = false, failed = false, busy = false, fromCache = false;
-  let running = false, generation = 0;
+  let running = false, generation = 0, renderedOnline = 0, receivedWallTime = 0;
   const monitorRows = new Map(), activeRequests = new Set();
+
+  // Clean pre-upgrade caches without turning old observations into fresh ones.
+  try {
+    const raw = localStorage.getItem(cacheKey);
+    if (raw && raw.length <= 262144 && raw.includes('"gpu_usage"')) {
+      const cleaned = JSON.parse(raw, (key, value) => key === "gpu_usage" ? undefined : value);
+      localStorage.setItem(cacheKey, JSON.stringify(cleaned));
+    }
+  } catch { /* Caching is optional. */ }
+
+  function markReceived() {
+    fetchedAt = performance.now();
+    receivedWallTime = Date.now();
+    haveResponse = true;
+  }
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -23,8 +38,10 @@
   }
   function state(machine) {
     if (machine?.telemetry && ["online", "stale"].includes(machine.status)) {
+      // Some mobile browsers pause the monotonic clock during device sleep.
+      const elapsed = Math.max(performance.now() - fetchedAt, Date.now() - receivedWallTime);
       return number(machine.age_seconds) && machine.age_seconds >= 0
-        && machine.age_seconds + (performance.now() - fetchedAt) / 1000 <= staleAfter ? "online" : "stale";
+        && machine.age_seconds + elapsed / 1000 <= staleAfter ? "online" : "stale";
     }
     return machine?.status || "waiting";
   }
@@ -202,7 +219,8 @@
       if (config.requireAuth) document.dispatchEvent(new CustomEvent("machines:monitor-render", {detail: {inventory}}));
     }
     const message = $("machines-message");
-    const online = inventory.filter(item => state(snapshots.get(item.id)) === "online").length;
+    const online = countOnline();
+    renderedOnline = online;
     message.dataset.warning = String(Boolean(config.reportingPending || failed || (haveResponse && online < inventory.length)));
     message.textContent = config.reportingPending ? "实时自动更新尚未接通。显卡配置已核实；占用数据未更新时显示“—”，不代表空闲。"
       : failed ? haveResponse && online > 0 ? "暂时无法更新，正显示上次数据；请查看采样时间。每 2 分钟自动重试。"
@@ -212,6 +230,14 @@
       : online < inventory.length ? `${online} / ${inventory.length} 台服务器的占用已更新，其余暂不可用。每 2 分钟刷新。`
       : "每 2 分钟更新 GPU、CPU、内存和硬盘使用情况；采样时间见各台服务器。";
     document.dispatchEvent(new CustomEvent("machines:status", {detail: {fresh: online > 0, fromCache}}));
+  }
+  function countOnline() {
+    return inventory.filter(item => state(snapshots.get(item.id)) === "online").length;
+  }
+  function checkExpiry() {
+    // Between two fetches only expiry can change a card. Leave stable DOM
+    // alone so a phone does not have to rebuild every row every five seconds.
+    if (running && !document.hidden && haveResponse && !window.MACHINES_PAUSED && countOnline() !== renderedOnline) render();
   }
   function validPayload(payload) {
     return payload?.schema_version === 1 && Array.isArray(payload.machines) && payload.machines.length > 0
@@ -232,7 +258,7 @@
       snapshots = new Map(cached.payload.machines.map(machine => [machine.id, {
         ...machine, age_seconds: number(machine.age_seconds) ? machine.age_seconds + elapsed : null
       }]));
-      fetchedAt = performance.now(); haveResponse = true; fromCache = true;
+      markReceived(); fromCache = true;
     } catch { /* Storage can be disabled by browser privacy settings. */ }
   }
   function restoreEmbedded() {
@@ -240,7 +266,7 @@
       const payload = JSON.parse($("machines-initial-status")?.textContent || "null");
       if (!validPayload(payload)) return false;
       snapshots = new Map(payload.machines.map(machine => [machine.id, machine]));
-      fetchedAt = performance.now(); haveResponse = true;
+      markReceived();
       return true;
     } catch { return false; }
   }
@@ -300,7 +326,7 @@
       const payload = await firstSnapshot(urls, controllers);
       if (!running || requestGeneration !== generation || window.MACHINES_PAUSED) return;
       snapshots = new Map(payload.machines.map(machine => [machine.id, machine]));
-      fetchedAt = performance.now(); haveResponse = true; failed = false; fromCache = false;
+      markReceived(); failed = false; fromCache = false;
       saveLatest(payload);
     } catch { if (requestGeneration === generation) failed = true; }
     finally {
@@ -309,7 +335,7 @@
     }
   }
   $("refresh-machines").addEventListener("click", refresh);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { checkExpiry(); refresh(); } });
   try {
     const embedded = JSON.parse($("machines-inventory")?.textContent || "null");
     if (Array.isArray(embedded) && embedded.length) inventory = embedded;
@@ -341,5 +367,5 @@
   }
   if (!config.requireAuth) start();
   setInterval(() => { if (!document.hidden) refresh(); }, config.refreshMs || 120000);
-  setInterval(() => { if (running && !document.hidden && haveResponse && !window.MACHINES_PAUSED) render(); }, 5000);
+  setInterval(checkExpiry, 5000);
 })();

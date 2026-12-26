@@ -26,6 +26,7 @@
   const decimal = value => Number.isFinite(Number(value)) ? Number(value).toLocaleString('zh-CN', {maximumFractionDigits: 1}) : '—';
   let authenticated = false, csrf = '', records = [], overview = null, inventory = [], loading = false, sessionGeneration = 0, dialogGeneration = 0, registrationRevision = 0, refreshPending = false;
   let historyRecords = null, historyRequest = 0, statisticsRequest = 0;
+  let lastReportAt = 0, steadyPolls = 0;
   const requests = new Set(), registrationRows = new Map();
   try { inventory = JSON.parse($('machines-inventory')?.textContent || '[]'); } catch { /* The login remains usable when inventory is malformed. */ }
   const machineLabel = id => {
@@ -42,6 +43,7 @@
 
   function lock(text = '') {
     authenticated = false; csrf = ''; sessionGeneration++; loading = false; refreshPending = false;
+    lastReportAt = 0; steadyPolls = 0;
     requests.forEach(controller => controller.abort()); requests.clear();
     window.MachinesMonitor?.stop(); records = []; overview = null; historyRecords = null; registrationRows.clear();
     $('machines-app').hidden = true; $('machines-login').hidden = false;
@@ -226,6 +228,7 @@
       renderHistory();
     } catch (error) {
       if (!isCurrent()) return;
+      lastReportAt = 0;
       if (historyRecords === null) $('history-results').replaceChildren();
       message($('history-message'), `历史登记读取失败。 ${error.message}`, true);
     }
@@ -237,7 +240,10 @@
     let data;
     try { data = await api(`/statistics?days=${encodeURIComponent(days)}`); }
     catch (error) {
-      if (isCurrent()) message($('statistics-message'), `使用统计读取失败。 ${error.message}`, true);
+      if (isCurrent()) {
+        lastReportAt = 0;
+        message($('statistics-message'), `使用统计读取失败。 ${error.message}`, true);
+      }
       return;
     }
     if (!isCurrent()) return;
@@ -266,21 +272,31 @@
     }
     renderRegistrations();
   }
-  async function refreshAll(force = false) {
+  async function refreshAll(force = false, periodic = false) {
     if (!authenticated) return;
     if (loading) { if (force === true) refreshPending = true; return; }
     loading = true; const generation = sessionGeneration, revision = registrationRevision; $('refresh-registrations').disabled = true;
     try {
-      const [list, summary] = await Promise.all([api('/registrations'), api('/overview')]);
+      const list = await api('/registrations');
+      const summary = list.overview || await api('/overview');
       if (!authenticated || generation !== sessionGeneration) return;
       if (revision !== registrationRevision) { refreshPending = true; return; }
-      records = list.registrations || []; overview = summary;
+      const updated = list.registrations || [];
+      const changed = updated.length !== records.length || updated.some((record, i) =>
+        record.id !== records[i].id || record.version !== records[i].version || record.status !== records[i].status);
+      records = updated; overview = summary;
       $('registration-active-cards').textContent = String(summary.active_gpu_count ?? '—');
       $('registration-long-term').textContent = String(summary.long_term_count ?? '—');
       $('registration-expiring').textContent = String(summary.expiring_count ?? '—');
       ensureRegistrationRows(); renderRegistrations(); message($('registrations-message'), '登记无需审批，提交后立即公示。所有成员都可维护公共登记；操作不会终止计算任务。');
-      void refreshStatistics();
-      void refreshHistory();
+      // Poll live registrations every 30s. Rebuild unchanged history and
+      // per-person reports at the monitor cadence or on explicit user action.
+      const now = Date.now();
+      if (!periodic || changed || !lastReportAt || now < lastReportAt || now - lastReportAt >= 120000 || ++steadyPolls >= 4) {
+        lastReportAt = now; steadyPolls = 0;
+        void refreshStatistics();
+        void refreshHistory();
+      }
     } catch (error) { if (authenticated && generation === sessionGeneration) message($('registrations-message'), `登记列表读取失败。 ${error.message}`, true); }
     finally { if (generation === sessionGeneration) { loading = false; $('refresh-registrations').disabled = false; if (refreshPending && authenticated) { refreshPending = false; refreshAll(); } } }
   }
@@ -474,7 +490,7 @@
   $('history-machine').addEventListener('change', renderHistory); $('history-search').addEventListener('input', renderHistory);
   $('statistics-days').addEventListener('change', refreshStatistics);
   $('refresh-registrations').addEventListener('click', refreshAll);
-  setInterval(() => { if (authenticated && !document.hidden && !$('registration-dialog').open) refreshAll(); }, 30000);
+  setInterval(() => { if (authenticated && !document.hidden && !$('registration-dialog').open) refreshAll(false, true); }, 30000);
   let initial = null; try { initial = JSON.parse($('machines-initial-session')?.textContent || 'null'); } catch { /* Verify the server session if the embedded state is missing. */ }
   if (initial?.authenticated) enter(initial);
   else if (initial?.authenticated === false) lock();

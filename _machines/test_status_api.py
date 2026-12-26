@@ -206,6 +206,22 @@ class DirectStatusTests(unittest.TestCase):
         status,_,data=browser.request('POST','/api/registrations',self.payload(gpu_count=1,gpu_indices=[0],conflict_ack=True),request_id=str(uuid.uuid4()))
         self.assertEqual((status,data['code']),(409,'reservation_conflict'))
 
+    def test_accounting_receives_private_sample_but_dashboard_and_api_do_not(self):
+        browser = self.browser()
+        sample = dict(self.snapshot, cpu_percent=42, gpu_usage={
+            'accounts': [{'username': 'internal_fixture', 'uid': 1212}],
+            'owners': {'1': [1212]}, 'complete': True, 'boot_id': 'private-boot-id'})
+        usage = self.store.usage_store
+        with mock.patch.object(usage, 'ingest') as ingest:
+            self.store.publish(sample)
+            ingest.assert_called_once_with(sample)
+        self.assertIn('gpu_usage', sample)
+        api = browser.request('GET', '/api/status')[2]
+        embedded = self.embedded(browser.request('GET', '/machines/')[2].decode(), 'machines-initial-status')
+        for data in (api, embedded):
+            self.assertEqual(data['machines'][0]['telemetry'], dict(self.snapshot, cpu_percent=42))
+            self.assertNotIn('internal_fixture', json.dumps(data))
+
     def test_latest_only_and_stale_age_grows_without_new_collection(self):
         self.store.publish(self.snapshot)
         for value in range(100):
@@ -323,6 +339,18 @@ class DirectStatusTests(unittest.TestCase):
             self.now += status_api.REPORT_TTL
             self.assertEqual(first.request('GET', '/api/registrations')[0], 200)
             self.assertEqual(listing.call_count, 3)
+
+    def test_active_list_includes_matching_overview_without_extra_query(self):
+        browser = self.browser()
+        record = self.create(browser)
+        store = self.server.registrations
+        with mock.patch.object(store, '_records', wraps=store._records) as read:
+            data = browser.request('GET', '/api/registrations')[2]
+            self.assertEqual(read.call_count, 1)
+        self.assertEqual(data['overview']['active_gpu_count'], record['gpu_count'])
+        self.assertEqual(data['overview'], browser.request('GET', '/api/overview')[2])
+        for query in ('history=1', 'machine_id=10.20.6.38'):
+            self.assertNotIn('overview', browser.request('GET', '/api/registrations?' + query)[2])
 
     def test_conflict_confirmation_preserves_both_records_and_contacts(self):
         browser = self.browser()
